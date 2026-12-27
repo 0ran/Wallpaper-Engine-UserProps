@@ -1,10 +1,14 @@
+[![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-167D68?style=for-the-badge)](README.md)  [![English](https://img.shields.io/badge/English-475569?style=for-the-badge)](README.en.md)
+
 # 麻匪 · Wallpaper Engine 属性编辑器
 
 两款面向壁纸作者的浏览器工具，分别用于整理用户属性和制作署名卡。无需安装依赖或构建。
 
 ## 快速开始
 
-在 GitHub 仓库首页选择 **Code → Download ZIP**，解压后双击 **index.html**。建议使用新版 Edge 或 Chrome。请先备份工程，避免在两个编辑器中同时修改同一份配置。
+**[在线使用](https://0ran.github.io/Wallpaper-Engine-UserProps/)** · [属性面板编辑器](https://0ran.github.io/Wallpaper-Engine-UserProps/inspector/property-inspector.html) · [属性卡编辑器](https://0ran.github.io/Wallpaper-Engine-UserProps/cards/画师卡编辑器.html)
+
+**离线使用**　在 GitHub 仓库首页选择 **Code → Download ZIP**，解压后双击 **index.html**。建议使用新版 Edge 或 Chrome。请先备份工程，避免在两个编辑器中同时修改同一份配置。
 
 | 工具 | 可以做什么 | 离线使用所需文件 |
 | --- | --- | --- |

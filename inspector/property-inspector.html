@@ -4,7 +4,7 @@
 <link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>属性面板 · WE 2.9.23</title>
+<title>属性面板 · WE 2.9.74</title>
 <style>
 :root{
   color-scheme:dark;
@@ -961,7 +961,7 @@ try { if (localStorage.getItem('we.pi.theme') === 'light') document.documentElem
   <header class="topbar">
     <div class="brand">
       <span class="brand-mark">WE</span>
-      <div class="brand-txt"><b>属性面板 <span style="color:#7c5cff;font-size:10px;letter-spacing:.8px" title="对应 Wallpaper Engine 2.9.23">2.9.23</span></b><span>Property Inspector · WE 2.9.23</span></div>
+      <div class="brand-txt"><b>属性面板 <span style="color:#7c5cff;font-size:10px;letter-spacing:.8px" title="对应 Wallpaper Engine 2.9.74">2.9.74</span></b><span>Property Inspector · WE 2.9.74</span></div>
     </div>
     <div class="projinfo">
       <span class="chip" id="chipProject"><span class="dot"></span><b>—</b></span>
@@ -1232,7 +1232,7 @@ var TYPES = {
 /* 分隔线 22 种样式：WE 的「风格」下拉也是按当前界面语言的标签 localeCompare 排的
    （scripts.js 对 dividerStyleOptions 同样调 d()），所以这里存元数据，渲染时再排序。
    mod 决定可调色类型：color = 有 color 字段；hue = 有 hue（相对基准色相）；'' = 两个都没有。
-   zh 取自 2.9.23 官方词库 ui_editor_user_properties_divider_style_* */
+   zh 取自 内置词库 ui_editor_user_properties_divider_style_* */
 var DIVIDER_STYLES = [
   { id: 'multiply',      en: 'Band multiply',       zh: '重复色带',        mod: 'hue' },
   { id: 'blendshift',    en: 'Blend shift',         zh: '混色流转',        mod: 'hue' },
@@ -1943,7 +1943,7 @@ var UI_EN = {
   '对应源文件 <code>alerttype</code>（WE 弹窗里这一行就叫「风格」）；选了非 none，用户在壁纸里看到的就是一条对应颜色的告警框':
     'Called "Style" in WE; anything other than none turns the text into a coloured alert box',
   '这个样式跟随主题文字色，没有颜色参数': 'This style follows the theme text colour — no colour option',
-  'WE 里是「风格」下拉，22 种，按当前界面语言的名称排序（中文界面按拼音，英文界面按字母）；中文名取自 2.9.23 官方词库': 'The "Style" dropdown in WE — 22 styles, sorted by the current UI language; Chinese names come from the 2.9.23 dictionary',
+  'WE 里是「风格」下拉，22 种，按当前界面语言的名称排序（中文界面按拼音，英文界面按字母）；中文名取自 内置词库': 'The "Style" dropdown in WE — 22 styles, sorted by the current UI language; Chinese names come from the built-in dictionary',
   '必须是工程内相对路径且以 assets/ 开头（引擎硬校验）。引擎只接受 PNG/APNG/JPEG/GIF/WebP/AVIF，且 ≤1000×1000、≤1 MB':
     'Must be a project-relative path starting with assets/ (engine-enforced). PNG/APNG/JPEG/GIF/WebP/AVIF only, at most 1000×1000 and 1 MB',
   'center = 原尺寸居中；fit = 水平适应（按面板宽度拉满，width:100%）': 'center = original size, centred; fit = fitted to the panel width (width:100%)',
@@ -1955,13 +1955,13 @@ var UI_EN = {
   '写回 color（三个 0–1 浮点），默认 #EEEEEE': 'Written back as color (three 0–1 floats); defaults to #EEEEEE',
   '还没有选图片': 'No image selected yet',
   '没有 style：引擎会退化成一条普通分割线': 'No style — the engine falls back to a plain rule',
-  '标题 / 描述按 2.9.23 的 Markdown 子集渲染；控件可直接点，改动写回默认值（Ctrl+Z 撤销）。':
-    'Titles / descriptions render the 2.9.23 Markdown subset; controls are live and write back to the default value (Ctrl+Z undoes).',
+  '标题 / 描述按 支持的 Markdown 子集渲染；控件可直接点，改动写回默认值（Ctrl+Z 撤销）。':
+    'Titles / descriptions render the supported Markdown subset; controls are live and write back to the default value (Ctrl+Z undoes).',
   '分组默认收起（跟 WE 一致），点组名展开；这个展开状态只是页面自己记的，不会写进 project.json。':
     'Groups start collapsed like in the Installed tab — click a group to expand it. That state is page-only and never written into project.json.',
   '未设置图片': 'No image set',
   '提示框没有内容，用户会看到一条空框': 'The alert box has no content — users will see an empty box',
-  '2.9.23 词条里只有 4 种样式（没有「无」）': 'The 2.9.23 dictionary defines only four styles (there is no "none")',
+  '内置词条里只有 4 种样式（没有「无」）': 'The built-in dictionary defines only four styles (there is no "none")',
   '当前条件下没有可见属性': 'No properties visible under the current conditions',
   '分组结束不该带 text / value / 条件，导出时会自动清掉':
     'A group end should not carry text / value / condition — they are stripped on export',
@@ -2318,14 +2318,14 @@ function mdText(raw) {
    多行 + 带变量，进不了字典，按当前界面语言就地取 */
 function mdHelpTip() {
   if (state.uiLang === 'en') {
-    return 'Supported Markdown (same list as the WE 2.9.23 Markdown Help):\n' +
+    return 'Supported Markdown (same list as the WE Markdown Help):\n' +
       '*text* = italic\n' +
       '**text** = bold\n' +
       '~~text~~ = strikethrough\n' +
       '[Wallpaper Engine](www.wallpaperengine.io) = clickable link\n' +
       'Line breaks: just press Enter. HTML tags are no longer parsed (only the above)';
   }
-  return '支持的 Markdown 写法（与 WE 2.9.23 的 Markdown Help 一致）：\n' +
+  return '支持的 Markdown 写法（与 WE 的 Markdown Help 一致）：\n' +
     '*text* = 斜体\n' +
     '**text** = 粗体\n' +
     '~~text~~ = 删除线\n' +
@@ -3557,7 +3557,7 @@ function valueSection(prop) {
     html += frow('默认文本', '<textarea rows="3" data-bind="value-text" spellcheck="false">' + esc(prop.value) + '</textarea>', '用户在壁纸里看到并可以改写的初始文本');
   } else if (t === 'alertbox') {
     var abt = String(nz(prop.alerttype, 'info'));
-    html += '<div class="calc" style="color:var(--bad-t,#ff9aa4)">⚠ 2.9.23 的类型下拉里没有 alertbox：提示框是「描述（text）」+ alerttype。这个属性在引擎里不会显示，导出前请改成「描述」。</div>' +
+    html += '<div class="calc" style="color:var(--bad-t,#ff9aa4)">⚠ 类型下拉里没有 alertbox：提示框是「描述（text）」+ alerttype。这个属性在引擎里不会显示，导出前请改成「描述」。</div>' +
       frow('风格', '<select data-bind="alerttype">' +
         [['success', '成功 · success'], ['info', '信息 · info'], ['warning', '警告 · warning'], ['danger', '危险 · danger']]
           .map(function (p) { return '<option value="' + p[0] + '"' + (abt === p[0] ? ' selected' : '') + '>' + esc(p[1]) + '</option>'; }).join('') +
@@ -3585,7 +3585,7 @@ function valueSection(prop) {
     var dmeta = dividerMeta(dst);
     html += frow('样式', '<select data-bind="divstyle">' + dividerStylesSorted().map(function (s) {
         return '<option value="' + s.id + '"' + (dst === s.id ? ' selected' : '') + '>' + esc(state.uiLang === 'en' ? s.en : s.zh) + ' · ' + s.id + '</option>';
-      }).join('') + '</select>', 'WE 里是「风格」下拉，22 种，按当前界面语言的名称排序（中文界面按拼音，英文界面按字母）；中文名取自 2.9.23 官方词库', 'Style');
+      }).join('') + '</select>', 'WE 里是「风格」下拉，22 种，按当前界面语言的名称排序（中文界面按拼音，英文界面按字母）；中文名取自 内置词库', 'Style');
     if (dmeta && dmeta.mod === 'color') {
       var dc = parseColor(nz(prop.color, DIVIDER_DEFAULT_COLOR));
       var cLabel = dst === 'shimmer' ? '扫光色' : (dst === 'pulse' ? '发光色' : '颜色');
@@ -3963,7 +3963,7 @@ function previewRowHTML(key, prop) {
        这里照样画出告警框，但明确标一句「引擎不认」，别让人以为它可用。 */
     return '<div class="up-alert up-alert-' + akind + '" data-keep>' +
       (araw.trim() ? mdText(araw) : '<span style="opacity:.55">…</span>') +
-      '<span style="display:block;margin-top:4px;font-size:10.5px;opacity:.75">⚠ alertbox 不是 WE 2.9.23 的用户属性类型，引擎里这张卡片不会出现；请改成「描述」+ 风格</span></div>';
+      '<span style="display:block;margin-top:4px;font-size:10.5px;opacity:.75">⚠ alertbox 不是 WE 的用户属性类型，引擎里这张卡片不会出现；请改成「描述」+ 风格</span></div>';
   }
   if (t === 'divider') {
     var st = String(nz(prop.style, ''));
@@ -4107,7 +4107,7 @@ function renderUserPreview() {
     '<div class="up-frame">' + (body || '<div class="up-empty">当前条件下没有可见属性</div>') + '</div>' +
     '<div class="up-foot">显示 <b>' + shown + '</b> / 共 ' + all.length + ' 条' + (hidden ? '（按条件隐藏 ' + hidden + ' 条）' : '') +
       (sysHidden ? ' · 系统属性 ' + sysHidden + ' 条不显示' : '') +
-      '<br>标题 / 描述按 2.9.23 的 Markdown 子集渲染；控件可直接点，改动写回默认值（Ctrl+Z 撤销）。' +
+      '<br>标题 / 描述按 支持的 Markdown 子集渲染；控件可直接点，改动写回默认值（Ctrl+Z 撤销）。' +
       '<br><span style="color:var(--txt5)">分组默认收起（跟 WE 一致），点组名展开；这个展开状态只是页面自己记的，不会写进 project.json。</span></div>';
   if (keepTop) host.scrollTop = keepTop;
   restoreFocus(keepFocus);
@@ -7373,8 +7373,8 @@ function openMenu(anchor) {
 function closeMenu() { $('#menu').classList.remove('on'); }
 
 function showAbout() {
-  toast('本页对应 Wallpaper Engine 2.9.23 正式版的属性面板：读取 project.json 的属性表，对照 ui_*.json 词库解析 ui_ / user_ token，可完整编辑、排序、导出。' +
-    '描述 / 标题 / 分组名按 2.9.23 的 Markdown 子集渲染（HTML 标签不再解析）；' +
+  toast('本页对应 Wallpaper Engine 2.9.74 正式版的属性面板：读取 project.json 的属性表，对照 ui_*.json 词库解析 ui_ / user_ token，可完整编辑、排序、导出。' +
+    '描述 / 标题 / 分组名按 支持的 Markdown 子集渲染（HTML 标签不再解析）；' +
     '图片要在「导入 → 打开工程文件夹」授权目录后才能预览；' +
     '顶栏「⧉ 备份」会在该目录里写一份 project-年-月-日-时-分-秒.json（没授权目录时改为另存）。' +
     '同目录若还有别的 index*.html 老版本，两份各自用独立草稿键，互不覆盖。');
@@ -8037,7 +8037,7 @@ function boot() {
   /* 不再内置任何测试工程：启动时是空的，等导入或自动读取同目录 project.json */
   state.project = null;
   state.source = '';
-  state.packs.push({ name: '内置 zh-chs 快照 · WE 2.9.23', lang: 'zh-chs', entries: BUILTIN_ZH, builtin: true });
+  state.packs.push({ name: '内置 zh-chs 快照', lang: 'zh-chs', entries: BUILTIN_ZH, builtin: true });
 
   var hadDraft = loadDraft();
   var bootRevision = state.live.revision;

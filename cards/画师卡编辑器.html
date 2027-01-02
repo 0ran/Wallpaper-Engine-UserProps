@@ -26,9 +26,8 @@ button.quiet:hover{color:var(--ink)}
 :focus-visible{outline:3px solid #5daaff;outline-offset:3px}
 nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
 nav button{border-radius:12px;background:var(--panel);height:52px;text-align:left;font-size:16px;padding:0 20px;display:flex;gap:10px;align-items:center}
-nav button:before{content:'';width:12px;height:12px;background:var(--dot);border-radius:50%;box-shadow:0 0 0 1px #8196ac77}
+nav button:before{content:'';flex:none;width:12px;height:12px;background:var(--dot);border-radius:50%;box-shadow:0 0 0 1px #8196ac77}
 nav button[aria-pressed=true]{border-color:var(--button);background:var(--tint);box-shadow:inset 0 -2px var(--button)}
-nav small{font-weight:500}
 .layout{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(390px,1fr);gap:16px}
 section,footer{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px;min-width:0}
 .stage{margin:14px 0 6px;border-radius:12px;padding:32px 24px;background-color:var(--field);background-image:radial-gradient(#85889e45 1px,transparent 1px);background-size:13px 13px;border:1px solid var(--line)}
@@ -63,7 +62,7 @@ footer{margin-top:16px}
 #msg.error{color:#f79272}body.day #msg.error{color:#a52720}
 .brand{display:flex;align-items:center;gap:10px}
 .brand b{background:var(--button);color:var(--text);padding:5px 10px 5px 8px;border-radius:9px;font:italic 900 20px 'Inter Display',sans-serif}
-@media(max-width:900px){nav small{display:none}.layout{grid-template-columns:1fr}.stage{padding:19px 10px}main{max-width:700px}section,footer{padding:16px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.stage{padding:19px 10px}main{max-width:700px}section,footer{padding:16px}}
 @media(max-width:540px){main{padding:14px 10px}nav{gap:5px}nav button{font-size:14px;padding:0 4px;height:47px;gap:6px;justify-content:center}h1{font-size:18px}.brand b{display:none}header{margin-bottom:14px}.line,.bar{gap:6px}header a{font-size:13px}.fields{grid-template-columns:minmax(0,1fr) 102px}.end button{flex:auto}.swatch{width:25px;height:25px}.picker{gap:10px}.stage{padding:25px 5px}.brand{flex-shrink:0}button{padding:0 9px}code,small{font-size:12px}}
 [hidden]{display:none!important}
 #symbolPanel{border-top:1px solid var(--line);padding-top:12px;margin:10px 0 4px}
@@ -164,10 +163,10 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}.swatch:hover{transform:none}}
 
-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-nav button{padding:0 12px;justify-content:center;gap:7px}
-@media(max-width:1160px){nav small{display:none}}
-@media(max-width:620px){nav{grid-template-columns:repeat(6,1fr)}nav button{grid-column:span 2;padding:0 3px}nav button:nth-child(n+4){grid-column:span 3}}
+nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+nav button{padding:0 4px;justify-content:center;gap:6px}
+@media(max-width:900px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{padding:0 3px}}
+@media(max-width:380px){nav button:before{display:none}}
 #supportFields{margin-top:14px}
 #supportFields button,#supportFields select{min-height:44px}
 #supportFields .swatch{min-height:0;flex:none}
@@ -195,7 +194,6 @@ header>.line{margin-left:auto}
 #supportFields .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
 #supportFields .codeSlot>label{margin:9px 0}
 #swapCodes{align-self:end}
-html[lang=en] nav small{display:none}
 html[lang=en] nav button{font-size:14px;line-height:1.15;white-space:normal}
 html[lang=en] .styleGrid span{font-size:13px;line-height:1.25}
 html[lang=en] .groups{display:flex;flex-wrap:wrap}
@@ -210,14 +208,58 @@ html[lang=en] .line{flex-wrap:wrap}
 #packTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 #packEdited[aria-pressed=true]{background:var(--tint);color:var(--button)}
 #packCount{margin-left:auto;color:var(--muted);font-size:14px}
-#packCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+#packCards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:4px 0 10px}
 #packCards label{padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field)}
 #packCards label:has(:checked){border-color:var(--button);background:var(--tint)}
 #packCards input{flex:none}
 #packCards small{display:block;overflow-wrap:anywhere;font-size:12px}
-#packCards span{min-width:0}
+#packCards span{min-width:0;overflow-wrap:anywhere}
+#packCards b{font-weight:inherit}
 @media(max-width:950px){#packCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){#packCards{grid-template-columns:repeat(2,minmax(0,1fr))}#packCards label{padding:6px;gap:6px;font-size:14px}#packCount{width:100%}}
+body.section :is(.previewBar,.stylePanel,.sizeControls,#symbolPanel,.linkrow,#urlLabel,#photoLabel,#photoInfo,#sync){display:none!important}
+body.section .stage{padding:22px 16px;margin-bottom:14px}
+body.section #view.adjustable{cursor:grab;touch-action:none}
+body.section #view.adjustable:active{cursor:grabbing}
+body.section .stage.over{outline:2px dashed var(--button)}
+#cropTools{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:10px}
+#cropTools .line,#sectionFields .line{flex-wrap:wrap;gap:6px 12px}
+#cropTools small{overflow-wrap:anywhere}
+#chooseArt{flex:1 0 auto}
+#sectionList{flex:1}
+#sectionList{width:0;min-width:105px}
+#sectionSet{margin:6px 0 12px;gap:8px}
+#artFileName{display:block;color:var(--button);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#artError{color:var(--button)}
+.adjust{display:grid;grid-template-columns:92px minmax(0,1fr) 66px;gap:8px;align-items:center;font-size:14px;margin-top:6px}
+.adjust input{height:30px;padding:0;margin:0;accent-color:var(--button);cursor:pointer}
+.adjust output{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+#glyphGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px;max-height:290px;overflow:auto;padding:3px}
+#glyphGrid button{height:52px;padding:0;display:grid;place-content:center;justify-items:center;gap:3px;font-size:11px;font-weight:500}
+@media(min-width:901px) and (max-width:1090px){#glyphGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#glyphGrid svg{width:22px;height:22px}
+#glyphGrid button[aria-pressed=true],#reuseGlyph[aria-pressed=true]{background:var(--tint);border-color:var(--button);color:var(--button)}
+#glyphName{color:var(--button)}
+#glyphGroup{height:34px;font-size:14px}
+#sectionFields{margin-top:12px}
+#sectionPosition{margin-top:10px}
+#sectionPosition select{width:100%;margin-top:4px}
+#sectionHelp{display:block;margin-top:6px}
+@media(max-width:500px){#glyphGrid{grid-template-columns:repeat(5,minmax(0,1fr))}body.section .stage{padding:16px 5px}.adjust{grid-template-columns:76px minmax(0,1fr) 60px}}
+@media(max-width:380px){#glyphGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#sectionLanguages{padding:0 0 14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+#sectionLanguages .line{flex-wrap:wrap;gap:6px 10px}
+#sectionLanguages select{height:34px;font-size:14px;max-width:100%}
+#titleActions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+#titleActions button{font-size:14px;flex:1 0 auto;display:flex;gap:7px;align-items:center;justify-content:center}
+#titleActions .quiet{flex:0 0 auto;padding-inline:8px}
+#titleFeedback{color:var(--button);display:block}
+#nativeTitle{font-size:20px;line-height:1.3;margin-top:14px;overflow-wrap:anywhere}
+#titleDialog{width:min(590px,95vw);padding:18px}
+#titleDialog textarea{display:block;width:100%;height:34vh;resize:vertical;background:var(--field);color:var(--ink);font:14px/1.5 Consolas,monospace;border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:10px}
+#titleDialog select{width:100%;margin:6px 0}
+#titleDialog .error{color:var(--button);overflow-wrap:anywhere}
+#titleDialog .end{justify-content:flex-end}
 </style>
 <main>
 <header><div class="brand"><b>MF</b><h1>属性名片编辑器</h1></div><div class="line">
@@ -225,16 +267,48 @@ html[lang=en] .line{flex-wrap:wrap}
 <button id="mode" class="quiet withIcon" aria-label="浅色界面"><svg id="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg id="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg><span>浅色界面</span></button>
 <a href="预览.html" target="_blank" rel="noopener">属性栏预览<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></header>
 <nav aria-label="选择卡片">
-<button data-id="artist">原图画师<small>Original Artist</small></button>
-<button data-id="client">稿主<small>Commissioner</small></button>
-<button data-id="mafei">动态制作者<small>Animator</small></button>
-<button data-id="workshop">创意工坊<small>Workshop</small></button>
-<button data-id="support">赞助码<small>Support</small></button>
+<button data-id="artist">原图画师</button>
+<button data-id="client">稿主</button>
+<button data-id="mafei">动态制作者</button>
+<button data-id="workshop">创意工坊</button>
+<button data-id="support">赞助码</button>
+<button data-id="section">分类标题</button>
 </nav>
 <div class="layout">
 <section>
 <div class="line"><h2>实时预览</h2><code>1000 × 250 · PNG</code></div>
-<div class="stage"><canvas width="1000" height="250" id="view" aria-label="署名卡预览"></canvas></div>
+<div class="stage"><canvas width="1000" height="250" id="view" aria-label="署名卡预览"></canvas><div id="nativeTitle" data-literal dir="auto" hidden></div></div>
+<div id="cropTools" hidden>
+ <div class="line">
+  <button id="chooseArt">＋ 导入壁纸</button>
+  <input id="sectionArt" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
+  <button class="quiet" id="clearArt" hidden>移除图片</button>
+  <button class="quiet" id="resetCrop" hidden>重置取景</button>
+ </div>
+ <small id="artFileName" data-literal></small>
+ <small>将图片拖到预览区或粘贴。导入后拖动取景，滚轮缩放。</small>
+ <div id="cropSliders" hidden>
+  <label class="adjust"><span>图片缩放</span><input id="zoom" type="range" min="25" max="600"><output for="zoom"></output></label>
+  <label class="adjust"><span>左右移动</span><input id="panX" type="range"><output for="panX"></output></label>
+  <label class="adjust"><span>上下移动</span><input id="panY" type="range"><output for="panY"></output></label>
+ </div>
+ <small role="alert" id="artError"></small>
+</div>
+<!-- 标题翻译暂时停用。待 WE 支持按界面语言切换图片后，再启用本区和 titleDialog。
+<div id="sectionLanguages" hidden>
+ <div class="line">
+  <h2>标题翻译</h2>
+  <label><span id="titleLocaleLabel">原文语言</span>　<select id="titleLocale" data-literal></select></label>
+ </div>
+ <div id="titleActions">
+  <button id="copyTitles"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2"/></svg>复制所有语言</button>
+  <button id="pasteTitles"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4H4v18h16V4h-4M8 12h8m-8 5h6"/></svg>粘贴所有语言</button>
+  <button id="editTitles" class="quiet">编辑 JSON</button>
+ </div>
+ <small id="titleTip">只复制当前分类的标题。用其他工具翻译后，粘贴原格式的 JSON。</small>
+ <small id="titleFeedback" role="status"></small>
+</div>
+-->
 <div class="previewBar">
  <div class="switcher">
   <button id="prevStyle" aria-label="上一款样式" title="上一款样式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -270,6 +344,11 @@ html[lang=en] .line{flex-wrap:wrap}
 </section>
 <section>
 <div class="bar"><h2 id="heading">署名信息</h2><button class="quiet" id="reset">重置当前卡</button></div>
+<div class="line" id="sectionSet" hidden>
+ <select id="sectionList" aria-label="切换分类" data-literal></select>
+ <button id="duplicateSection">＋ 复制分类</button>
+ <button id="removeSection" class="quiet">删除</button>
+</div>
 <div class="fields">
 <label class="wide"><span id="nameLabel">显示名称</span><input id="name" maxlength="32" autocomplete="off" placeholder="填写画师名称"></label>
 <label class="wide" id="urlLabel"><span id="urlTitle">个人主页</span>　<small>可选，仅控制实际跳转</small><input id="url" type="url" placeholder="https://" autocomplete="off"></label>
@@ -316,6 +395,21 @@ html[lang=en] .line{flex-wrap:wrap}
 <small id="twoInfo"></small></div>
 <small class="wide error" role="alert" id="uploadError"></small>
 </div>
+<div id="sectionFields" hidden>
+ <div class="line"><span>分类图标　<b id="glyphName"></b></span>
+  <select id="glyphGroup" aria-label="筛选图标"><option value="">全部图标</option></select>
+ </div>
+ <div id="glyphGrid" role="group" aria-label="选择分类图标"></div>
+ <div class="line">
+  <button id="uploadGlyph" class="quiet">＋ 上传图标</button>
+  <input id="glyphFile" type="file" accept="image/png,image/webp,image/jpeg" hidden>
+  <button id="reuseGlyph" class="quiet" hidden>使用已上传图标</button>
+ </div>
+ <label class="adjust"><span>图标大小</span><input id="glyphSize" type="range" min="32" max="106"><output for="glyphSize"></output></label>
+ <label class="adjust"><span>标题字号</span><input id="titleSize" type="range" min="30" max="76"><output for="titleSize"></output></label>
+ <div id="sectionPosition" hidden><label>插入到此属性之前<select id="beforeProp" data-literal></select></label></div>
+ <small id="sectionHelp">在下方选择工程的 project.json，可为每个分类指定插入位置。</small>
+</div>
 <div class="sizeControls">
 <div class="sizeRow">
 <label class="toggle">平台图标<input type="checkbox" role="switch" id="showIcon" aria-controls="symbolPanel" checked></label>
@@ -347,11 +441,22 @@ html[lang=en] .line{flex-wrap:wrap}
 <div id="packCards"></div>
 <small id="packNote"></small>
 </fieldset>
-<div class="end"><input id="project" type="file" accept=".json" aria-label="选择新版工程的 project.json"><button id="json">下载 project.json</button><button id="zip" class="primary">打包下载 ZIP</button></div>
-<small>从「属性栏预览」下载模板并解压，选择其中的 project.json 可同步链接和署名。填写画师名称后才会新增画师卡。勾选卡片后可打包未修改的图片，配置也只同步勾选项。解压后合并到工程目录。</small>
+<div class="end"><input id="project" type="file" accept=".json" aria-label="选择新版工程的 project.json"><button id="clearProject" class="quiet" hidden>取消选择配置</button><button id="json">下载 project.json</button><button id="zip" class="primary">打包下载 ZIP</button></div>
+<small id="creditGuide">从「属性栏预览」下载模板并解压，选择其中的 project.json 可同步链接和署名。填写画师名称后才会新增画师卡。勾选卡片后可打包未修改的图片，配置也只同步勾选项。解压后合并到工程目录。</small>
+<small id="sectionGuide" hidden>仅勾选分类时，可使用自己工程的 project.json。选择后回到各分类设置插入位置。未选配置时，ZIP 只包含图片。</small>
 <p id="msg" role="status"></p>
 </footer>
 </main>
+<!-- 标题翻译对话框，随 sectionLanguages 一起停用。
+<dialog id="titleDialog" aria-labelledby="titleDialogLabel">
+ <h2 id="titleDialogLabel">编辑标题翻译</h2>
+ <small>可用 Ctrl+C 复制、Ctrl+V 粘贴。保留语言代码和词条键，空译文不导出。</small>
+ <textarea id="titleJSON" spellcheck="false" aria-label="标题翻译 JSON"></textarea>
+ <label id="tokenRow" hidden>选择要导入的词条<select id="titleToken" data-literal></select></label>
+ <small class="error" id="titleError" role="alert"></small>
+ <div class="end"><button id="cancelTitles">取消</button><button class="primary" id="applyTitles">导入翻译</button></div>
+</dialog>
+-->
 <dialog id="gallery" aria-labelledby="galleryTitle">
  <div class="line galleryTop"><div><h2 id="galleryTitle">全部样式</h2><small id="galleryNote"></small></div>
  <button id="closeGallery" aria-label="关闭样式库" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
@@ -361,6 +466,28 @@ html[lang=en] .line{flex-wrap:wrap}
 <script>
 let englishUI=false;
 const translations={
+ '标题翻译':'Title translations','复制所有语言':'Copy all languages','粘贴所有语言':'Paste all languages','编辑 JSON':'Edit JSON',
+ '编辑标题翻译':'Edit title translations','原文语言':'Source language','预览语言':'Preview language','导入翻译':'Import translations','取消':'Cancel',
+ '只复制当前分类的标题。用其他工具翻译后，粘贴原格式的 JSON。':'Copy this section title, translate it elsewhere and paste the JSON in the same format.',
+ '可用 Ctrl+C 复制、Ctrl+V 粘贴。保留语言代码和词条键，空译文不导出。':'Use Ctrl+C and Ctrl+V. Keep locale codes and keys. Blank translations are omitted.',
+ '标题翻译 JSON':'Title translation JSON','选择要导入的词条':'Choose a translation key','已复制当前分类的翻译 JSON。':'Copied this section’s translation JSON.',
+ '无效的 JSON，请核对格式。':'Invalid JSON. Check the format.','未找到支持的语言和词条。':'No supported locales and keys found.',
+ '标题须为 1 至 100 个字符的单行文字。':'Use a single line of 1 to 100 characters.',
+ '请选择要导入的词条。':'Select a key to import.','请先填写分类标题。':'Enter a section title first.',
+ '标题语言或分类图片与已有属性冲突，请核对工程。':'Section language or image conflicts with existing properties. Check the project.',
+ '分类标题':'Section','切换分类':'Switch section','＋ 复制分类':'+ Duplicate','删除':'Delete',
+ '仅勾选分类时，可使用自己工程的 project.json。选择后回到各分类设置插入位置。未选配置时，ZIP 只包含图片。':'For sections alone, choose your own project.json and set the position in each section. Without a configuration the ZIP contains images only.',
+ '＋ 导入壁纸':'+ Import wallpaper','移除图片':'Remove image','重置取景':'Reset crop',
+ '将图片拖到预览区或粘贴。导入后拖动取景，滚轮缩放。':'Drop or paste an image, then drag to pan and scroll to zoom.',
+ '图片缩放':'Zoom','左右移动':'Horizontal','上下移动':'Vertical','图标大小':'Icon size','标题字号':'Title size',
+ '分类图标':'Section icon','筛选图标':'Filter icons','全部图标':'All icons','选择分类图标':'Choose a section icon',
+ '插入到此属性之前':'Insert before','在下方选择工程的 project.json，可为每个分类指定插入位置。':'Choose project.json below to place each section before a property.',
+ '属性列表末尾':'End of property list','保持原位':'Keep position','分类标题已导出。':'Section exported.',
+ '该工程可插入分类标题。署名、工坊和赞助卡需要配套模板。':'Sections can be inserted here. Other cards require a compatible template.',
+ '请选择含 general.properties 的 project.json。':'Choose a project.json with general.properties.',
+ '取消选择配置':'Clear selection','配置无效，已取消选择。请重新选择含 general.properties 的 project.json，否则 ZIP 只包含图片。':'Invalid configuration cleared. Choose a project.json with general.properties or the ZIP will contain only images.',
+ '分类键或图片路径已被占用，请核对工程。':'Section key or image path already in use. Check the project.',
+ '图片读取失败，请重新选择图片。':'Could not read this image. Choose another file.',
  '选择打包卡片':'Choose cards to export','全选':'Select all','跟随已修改':'Follow edits',
  '请至少勾选一张卡片。':'Select at least one card.',
  '原图画师已勾选，请先填写画师名称。':'Enter the selected artist’s name first.',
@@ -435,6 +562,7 @@ function initLanguage(){
  const originals=new WeakMap();
  function localize(node){
   if(node.nodeType===3){
+   if(node.parentElement?.closest('[data-literal]'))return;
    if(node.parentElement?.matches('#useCustom,#oneInfo,#twoInfo,#avatarInfo:not(:empty)')&&node.data!=='使用默认标志'&&!originals.has(node))return;
    const source=originals.get(node)??node.data;
    const value=source.replace(source.trim(),()=>tr(source.trim()));
@@ -448,7 +576,7 @@ function initLanguage(){
    const source=originals.get(item)??item.value;
    originals.set(item,source);item.value=tr(source);
   }
-  for(const child of node.childNodes)localize(child);
+  if(!node.hasAttribute('data-literal'))for(const child of node.childNodes)localize(child);
  }
  const observer=new MutationObserver(records=>{
   if(englishUI)for(const record of records)for(const node of record.addedNodes)localize(node);
@@ -463,6 +591,7 @@ function initLanguage(){
   localize(document.body);
   el('name').placeholder=tr(active==='artist'?'填写画师名称':'填写名称');
   document.title=englishUI?'Card Editor · MF':'属性卡编辑器 · 麻匪';
+  if(isSection(active))updatePosition();
   draw();
  };
 }
@@ -476,8 +605,8 @@ const originals={
 };
 const cn='MiSans", "Microsoft YaHei", "sans-serif',en='Inter Display", "Arial", "MiSans", "Microsoft YaHei';
 let canvas,g;
-function start(h){
- canvas=document.createElement('canvas');canvas.width=1000;canvas.height=h;
+function start(h,w=1000){
+ canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
  g=canvas.getContext('2d');g.imageSmoothingQuality='high';g.lineJoin=g.lineCap='round';
 }
 function end(){return canvas}
@@ -570,10 +699,18 @@ const defaults={
  mafei:{role:'动态制作者',name:'Hope麻匪',url:src.urls[0],color:'#74e5ff',key:'newproperty2'}
 };
 const credits=['artist','client','mafei'],ids=Object.keys(defaults),cards={},logos={},projectLinks={};
+const isSection=id=>id.startsWith('section');
+const cropDefaults={zoom:100,panX:0,panY:0};
+function freshSection(id){
+ return {role:'分类标题',key:'mf'+id,name:'全局设置',color:'#89dcff',background:'#0f1230',url:'',
+  glyph:'全局',glyphSize:78,titleSize:49,art:null,custom:null,before:'',dirty:false,source:'zh-chs',titles:{},preview:'zh-chs',...cropDefaults};
+}
+let lastSection='section',sectionNumber=1,projectProps=null;
+cards.section=freshSection('section');
 const defaultBg='#131d2d';
 function fresh(k){return {...defaults[k],url:projectLinks[k]??defaults[k].url,platform:k==='client'?'mafei':k,showIcon:true,showArrow:k!=='artist',arrowSize:44,iconSize:82,custom:null,background:defaultBg,dirty:false,photo:null,style:'classic',locked:false,palettes:new Map()}}
 for(const id of ids)cards[id]=fresh(id);
-let active=location.hash==='#client'?'client':'artist',ready=false;
+let active=location.hash==='#section'?'section':location.hash==='#client'?'client':'artist',ready=false;
 const current=()=>cards[active],filename=id=>'mf_'+id+'.png';
 const ctx=el('view').getContext('2d');
 function message(s,bad=false){el('msg').className=bad?'error':'';el('msg').textContent=s}
@@ -1246,7 +1383,7 @@ gallery.onclick=e=>{
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)gallery.close()
 };
 gallery.onclose=()=>{if(!gallery.open)gallery.querySelector('#galleryItems').replaceChildren()};
-const heightFor=id=>id==='support'?732:id==='workshop'?216:250;
+const heightFor=id=>isSection(id)?152:id==='support'?732:id==='workshop'?216:250;
 const extraKeys=['captionPos','subtitle','tagline','thanks','count','oneTitle','oneSub','twoTitle','twoSub'];
 const uploads=['mark','one','two'];
 const badges={
@@ -1435,7 +1572,289 @@ function supportCard(c){
  return end();
 }
 
-function render(id,c=cards[id]){
+// One 24-unit outline per icon, shared by the picker and PNG renderer.
+const glyphs=new Map();
+function glyphGroup(group,enName,entries){
+ translations[group]=enName;
+ el('glyphGroup').add(new Option(group,group));
+ for(const [name,en,path] of entries){
+  translations[name]=en;
+  glyphs.set(name,path);
+  const button=document.createElement('button');
+  button.dataset.glyph=name;button.dataset.group=group;button.title=name;
+  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+  button.append(name);
+  button.onclick=()=>edit({glyph:name});
+  el('glyphGrid').append(button);
+ }
+}
+glyphGroup('常用','Basics',[
+ ['全局','Global','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2C6 7 6 17 12 22 18 17 18 7 12 2Z'],
+ ['水波','Ripple','M12 2C9 6 7 9 7 12a5 5 0 0 0 10 0c0-3-2-6-5-10ZM5 15C-6 23 30 23 19 15M10 12q0 2 2 2'],
+ ['时间','Clock','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 3'],
+ ['粒子','Particles','M6 3v6M3 6h6M17 12v8m-4-4h8M20 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 11h.2'],
+ ['滤镜','Filter','M2 4h20l-8 9v6l-4 2v-8Z'],
+ ['声音','Sound','M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q6 7 0 14'],
+ ['木偶动画','Puppet','M16 6a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21l1-4 5-4 4 6 4-6 5 4 1 4M3 9l2 2m16-2-2 2'],
+ ['点击开关','Switch','M8 6h8a6 6 0 0 1 0 12H8A6 6 0 0 1 8 6ZM19 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0'],
+ ['Logo','Logo','M3 8l5-5h8l5 5-9 13ZM3 8h18M9 8l3 13 3-13-3-5Z'],
+ ['人物','Person','M17 7a5 5 0 1 1-10 0 5 5 0 1 1 10 0M3 22v-2c0-8 18-8 18 0v2'],
+ ['音频响应','Reactive','M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-9v4'],
+ ['文字','Type','M4 8V4h16v4M12 4v16M8 20h8']
+]);
+glyphGroup('画面效果','Effects',[
+ ['流光','Flow','M2 15C10 15 10 4 18 4M4 21C12 21 12 10 22 10M12 21C17 21 17 16 22 16M5 3v6M2 6h6'],
+ ['光晕','Glow','M12 2Q13 11 22 12 13 13 12 22 11 13 2 12 11 11 12 2ZM19 3v4m-2-2h4M4 17v4m-2-2h4'],
+ ['色彩','Color','M12 2a10 10 0 0 0 0 20c4 0-1-6 3-6h3C26 16 22 2 12 2ZM6 12h.5M8 7h.5M13 6h.5M17 10h.5'],
+ ['亮度','Light','M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1'],
+ ['对比度','Contrast','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2v20m3-18v16m3-15v14'],
+ ['模糊','Blur','M12 2C8 7 5 10 5 14a7 7 0 0 0 14 0c0-4-3-7-7-12ZM7 11h10M5 15h14M8 19h8'],
+ ['景深','Focus','M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0'],
+ ['镜头','Lens','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M6 4l7 4h8m-1 10-4-7V3M4 18l4-7V3M3 16h8l7 4M13 8l5 9m-7-1 5-9'],
+ ['图层','Layers','M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5'],
+ ['背景','Backdrop','M3 4h18v16H3ZM3 17l6-6 4 4 3-3 5 5M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0'],
+ ['视差','Depth','M3 6l12-3v12L3 18ZM9 17v4l12-3V6l-6 1.5'],
+ ['显示','Screen','M2 4h20v13H2ZM12 17v4M7 21h10M6 13l4-4 2 2 4-4 2 2']
+]);
+glyphGroup('角色互动','Interaction',[
+ ['凝视','Gaze','M1 12Q12-1 23 12 12 25 1 12ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M6 4Q12 1 18 4'],
+ ['眨眼','Blink','M2 9Q12 20 22 9M5 12l-2 3m6-1-1 4m7-4 1 4m3-6 2 3'],
+ ['表情','Face','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 9v1m8-1v1M8 15q4 4 8 0'],
+ ['呼吸','Breath','M11 4v7c0 7-1 9-7 9-4 0 1-13 4-13M13 4v7c0 7 1 9 7 9 4 0-1-13-4-13'],
+ ['服装','Outfit','M8 3q4 6 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5Z'],
+ ['骨骼','Bones','M5 15A3 3 0 1 0 3 20a3 3 0 0 0 6-1l10-10a3 3 0 0 0 1-6 3 3 0 0 0-5 2Z'],
+ ['动画','Motion','M17 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M5 11l4-3 5 2 2 4h5M13 10l-4 5 5 2 1 5M9 15l-3 5H2'],
+ ['鼠标','Mouse','M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0ZM12 6v4'],
+ ['点击','Click','M9 9l12 5-5 2-2 5ZM9 2v3M2 9h3m-1-5 2 2m9-2-2 2m-9 9 2-2'],
+ ['跟随','Track','M12 2v5m0 10v5M2 12h5m10 0h5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 12h.1'],
+ ['拖动','Move','M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3'],
+ ['触摸','Touch','M9 13V5a2 2 0 0 1 4 0v5l7 2v5l-3 5H9l-6-8q1-3 6 1M5 7q-1-3 2-5m8 0q3 2 2 5']
+]);
+glyphGroup('自然环境','Nature',[
+ ['波浪','Waves','M2 6q5-4 10 0t10 0M2 12q5-4 10 0t10 0M2 18q5-4 10 0t10 0'],
+ ['风','Wind','M2 8h10a3 3 0 1 0-3-3M4 12h15a3 3 0 1 0-3-3M2 16h11a3 3 0 1 1-3 3'],
+ ['雨','Rain','M6 14a4 4 0 1 1 0-8 6 6 0 0 1 11 2 3 3 0 1 1 1 6M10 12l-3 8m8-8-3 8m6-3-1 3'],
+ ['雪','Snow','M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l3-2-1-4m14 6-3-2 1-4M4 13l3 2-1 4m14-6-3 2 1 4'],
+ ['云雾','Clouds','M5 14a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 1 1 1 6ZM3 18h12m-7 3h12'],
+ ['闪电','Bolt','M14 2 4 14h7l-1 8 10-13h-7Z'],
+ ['火焰','Fire','M10 2Q12 7 6 11A8 8 0 1 0 19 10L16 13Q17 6 10 2ZM12 14q-6 7 0 8 6-1 0-8Z'],
+ ['树叶','Leaf','M21 3C19 6 1 2 4 16c3 8 18 5 17-13ZM2 22 16 9'],
+ ['花瓣','Petals','M12 7C7 0 2 9 7 12 0 17 9 22 12 17 17 24 22 15 17 12 24 7 15 2 12 7ZM14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0'],
+ ['星空','Stars','M10 2l2.5 7 7.5.5-6 4.5 2 7-6-4-6 4 2-7-5-4.5L8 9ZM19 2v4m-2-2h4'],
+ ['月亮','Moon','M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12ZM17 3v6m-3-3h6'],
+ ['日落','Sunset','M2 15h20M6 15a6 6 0 0 1 12 0M12 2v3M3 6l2 2m16-2-2 2M5 18h14M9 21h6']
+]);
+glyphGroup('媒体工具','Media & tools',[
+ ['文本','Text','M3 5h18M3 10h13M3 15h18M3 20h10'],
+ ['音乐','Music','M9 17V5l12-3v12M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 14a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M9 9l12-3'],
+ ['频谱','Spectrum','M3 20v-6h3v6ZM11 20V4h3v16ZM19 20V9h3v11Z'],
+ ['播放','Play','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 7l7 5-7 5Z'],
+ ['视频','Video','M2 5h13v14H2ZM15 10l7-4v12l-7-4'],
+ ['日期','Date','M3 5h18v16H3ZM3 10h18M8 2v6m8-6v6M8 14h1m5 0h1m-7 3h1'],
+ ['性能','Speed','M4 19a10 10 0 1 1 16 0ZM12 15l5-6M6 13h1m1-5 1 1m3-4v2m5 6h1'],
+ ['设置','Adjust','M2 6h4m4 0h12M2 12h12m4 0h4M2 18h4m4 0h12M10 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M10 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0'],
+ ['信息','Info','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 11h2v6m-2 0h4M12 7v.3'],
+ ['脚本','Code','M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16'],
+ ['收藏','Favorite','M12 21 3 12C-2 4 8 0 12 7 16 0 26 4 21 12Z'],
+ ['其他','More','M6 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M22 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0']
+]);
+// The reference image includes a 14 px transparent gap above the 900 × 138 strip.
+function artSize(c){
+ const scale=Math.max(510/c.art.width,138/c.art.height)*c.zoom/100;
+ return [c.art.width*scale,c.art.height*scale];
+}
+// Same locale codes as the property inspector and WE's translation clipboard.
+const titleLanguages={
+'zh-chs': '简体中文', 'zh-cht': '繁體中文', 'en-us': 'English', 'ja-jp': '日本語',
+  'ko-kr': '한국어', 'ru-ru': 'Русский', 'de-de': 'Deutsch', 'fr-fr': 'Français',
+  'es-es': 'Español', 'pt-br': 'Português (BR)', 'pt-pt': 'Português (PT)', 'pl-pl': 'Polski',
+  'tr-tr': 'Türkçe', 'uk-ua': 'Українська', 'it-it': 'Italiano', 'cs-cz': 'Čeština',
+  'nl-nl': 'Nederlands', 'ar-sa': 'العربية', 'be-by': 'Беларуская', 'bg-bg': 'Български',
+  'da-dk': 'Dansk', 'el-gr': 'Ελληνικά', 'fa-ir': 'فارسی',
+  'fi-fi': 'Suomi', 'he-il': 'עברית', 'hu-hu': 'Magyar', 'id-id': 'Bahasa Indonesia',
+  'lt-lt': 'Lietuvių', 'nb-no': 'Norsk Bokmål', 'ro-ro': 'Română', 'sk-sk': 'Slovenčina',
+  'es-419': 'Español (LatAm)', 'fil-ph': 'Filipino', 'ms-my': 'Bahasa Melayu',
+  'sl-si': 'Slovenščina', 'sv-se': 'Svenska', 'th-th': 'ไทย', 'vi-vn': 'Tiếng Việt'
+};
+const titleCodes=Object.keys(titleLanguages);
+// Keep the experimental UI, import handlers and project export disabled together.
+const titleTranslationEnabled=!!el('sectionLanguages')&&!!el('titleDialog');
+const hasTitles=c=>titleTranslationEnabled&&!!c.titles&&Object.keys(c.titles).length>0;
+const titleText=(c,lang)=>lang===c.source?c.name.trim():c.titles[lang]?.trim();
+const translationKey=id=>'user_mf_'+id;
+function titleTemplate(id){
+ const c=cards[id];
+ return JSON.stringify(Object.fromEntries(titleCodes.map(lang=>[lang,{[translationKey(id)]:titleText(c,lang)||''}])),null,2);
+}
+// Keep a separate PNG for every locale, even when two translations match.
+const localizedFile=(id,code)=>'mf_'+id+'_'+code+'.png';
+function titleVariants(id){
+ const c=cards[id];
+ return [c.source,...Object.keys(c.titles)].map(lang=>({name:titleText(c,lang),file:localizedFile(id,lang)}));
+}
+function previewFile(id){
+ const c=cards[id];
+ return hasTitles(c)?localizedFile(id,c.preview):filename(id);
+}
+function updateTitleTools(c){
+ const multi=hasTitles(c),select=el('titleLocale');
+ const codes=multi?[c.source,...Object.keys(c.titles)]:titleCodes;
+ if(select.dataset.codes!==codes.join()){
+  select.dataset.codes=codes.join();
+  select.replaceChildren(...codes.map(code=>new Option(titleLanguages[code],code)));
+ }
+ select.value=c.preview;
+ el('titleLocaleLabel').textContent=multi?'预览语言':'原文语言';
+ if(multi&&projectProps){
+  el('titleTip').textContent=englishUI?
+   codes.length+' locales · ZIP includes a text-free banner and a native title that follows WE language. Single PNG keeps the preview text.':
+   codes.length+' 个语言选项 · 带配置打包为无字横幅和跟随 WE 语言的独立标题。单张下载仍保留文字。';
+ }else if(multi){
+  el('titleTip').textContent=englishUI?
+   codes.length+' separate PNGs. Select project.json for a banner with a separate native title that follows WE language.':
+   codes.length+' 张独立 PNG。选入 project.json 后，打包为无字横幅和跟随 WE 语言的独立标题。';
+ }else el('titleTip').textContent='只复制当前分类的标题。用其他工具翻译后，粘贴原格式的 JSON。';
+ el('png').textContent='下载 '+previewFile(active);
+}
+if(titleTranslationEnabled){
+el('titleLocale').onchange=e=>{
+ const c=current();
+ c.preview=e.target.value;
+ if(!hasTitles(c))c.source=c.preview;
+ el('name').value=titleText(c,c.preview);
+ el('titleFeedback').textContent='';
+ draw();
+};
+function showTitleJSON(value,error=''){
+ const dialog=el('titleDialog');
+ el('titleJSON').value=value;
+ el('titleError').textContent=error;
+ el('tokenRow').hidden=true;
+ if(!dialog.open)dialog.showModal();
+ el('titleJSON').select();
+}
+function importTitles(raw,chosen=''){
+ let obj;
+ try{obj=JSON.parse(raw.trim())}catch{throw Error('无效的 JSON，请核对格式。')}
+ const rows=obj?.general?.localization??obj?.localization??obj;
+ const keys=new Set();
+ for(const lang of titleCodes){
+  const row=rows?.[lang];
+  if(row&&typeof row==='object')for(const k of Object.keys(row))if(k.startsWith('user_'))keys.add(k);
+ }
+ if(!keys.size)throw Error('未找到支持的语言和词条。');
+ let token=chosen||translationKey(active);
+ if(!keys.has(token)){
+  if(keys.size===1)token=keys.values().next().value;
+  else{
+   showTitleJSON(raw,'请选择要导入的词条。');
+   const list=el('titleToken');
+   list.replaceChildren(new Option('—',''));
+   for(const k of keys){
+    const sample=rows[current().source]?.[k]||rows['en-us']?.[k]||'';
+    list.add(new Option(String(sample).slice(0,35)+' · '+k,k));
+   }
+   el('tokenRow').hidden=false;list.focus();return;
+  }
+ }
+ const c=current(),titles={};
+ for(const lang of titleCodes){
+  const text=rows[lang]?.[token];
+  if(text==null||typeof text==='string'&&!text.trim())continue;
+  if(typeof text!=='string'||/[\r\n]/.test(text.trim())||Array.from(text.trim()).length>100)
+   throw Error(lang+' · '+tr('标题须为 1 至 100 个字符的单行文字。'));
+  titles[lang]=text.trim();
+ }
+ if(!Object.keys(titles).length)throw Error('未找到支持的语言和词条。');
+ const name=titles[c.source]||c.name.trim();
+ if(!name)throw Error('请先填写分类标题。');
+ delete titles[c.source];
+ el('titleDialog').close();
+ el('name').value=name;
+ edit({name,titles,preview:c.source});
+ el('titleFeedback').textContent=englishUI?'Imported '+token:'已导入 '+token;
+}
+el('titleJSON').oninput=()=>{el('tokenRow').hidden=true;el('titleError').textContent=''};
+el('editTitles').onclick=()=>showTitleJSON(titleTemplate(active));
+el('cancelTitles').onclick=()=>el('titleDialog').close();
+el('applyTitles').onclick=()=>{
+ try{importTitles(el('titleJSON').value,el('tokenRow').hidden?'':el('titleToken').value)}
+ catch(e){el('titleError').textContent=e.message}
+};
+el('copyTitles').onclick=async()=>{
+ if(!current().name.trim()){el('titleFeedback').textContent='请先填写分类标题。';return}
+ const json=titleTemplate(active);
+ try{await navigator.clipboard.writeText(json);el('titleFeedback').textContent='已复制当前分类的翻译 JSON。'}
+ catch{showTitleJSON(json)}
+};
+el('pasteTitles').onclick=async()=>{
+ const card=current();
+ let raw;
+ try{raw=await navigator.clipboard.readText()}catch{if(card===current())showTitleJSON('');return}
+ if(card!==current())return;
+ try{importTitles(raw)}catch(e){showTitleJSON(raw,e.message)}
+};
+}
+function sectionCard(c,title=c.name.trim()){
+ start(152,900);
+ const b=c.background,t=c.color,ink=readable(t,b),fg=readable('#f4f5ff',b);
+ clipBox(0,14,900,138,16,()=>{
+  box(0,14,900,138,0,b);
+  if(c.art){
+   const [w,h]=artSize(c);
+   const x=690-w/2+c.panX,y=83-h/2+c.panY;
+   g.drawImage(c.art,x,y,w,h);
+   // Fade exposed edges into the card when the subject is moved or zoomed out.
+   const fade=Math.min(54,w/3,h/3);
+   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+    const u=x+(dx<0?w:0),v=y+(dy<0?h:0);
+    box(x,y,w,h,0,grad(u,v,u+dx*fade,v+dy*fade,b,b+'00'));
+   }
+  }else{
+   const glow=g.createRadialGradient(704,78,0,704,78,280);
+   glow.addColorStop(0,mix(b,t,.62));glow.addColorStop(1,b);
+   box(390,14,510,138,0,glow);
+   for(let i=0;i<48;i++){
+    const y=30+i*2.4;
+    shape('M380 '+y+' C580 '+(245-i*3)+' 660 '+(-130+i*7)+' 930 '+(y-42),
+     grad(420,0,950,0,t+'00',ink+'88',t+'15'),i%10?1:3);
+   }
+   for(const [x,y,r] of [[630,55,7],[782,84,12],[819,52,4],[725,119,5]])star(x,y,r,fg);
+  }
+  const mask=g.createLinearGradient(0,0,900,0);
+  for(const [stop,alpha] of [[0,'ff'],[.36,'ff'],[.49,'ed'],[.72,'00'],[1,'12']])mask.addColorStop(stop,b+alpha);
+  box(0,14,900,138,0,mask);
+  const wash=g.createRadialGradient(69,83,0,69,83,93);
+  wash.addColorStop(0,t+'25');wash.addColorStop(1,t+'00');
+  box(0,14,170,138,0,wash);
+  shape('M-8 21Q160 68 410 12M-8 133C120 199 383 64 550 142M-8 140C120 206 383 71 550 149',ink+'24',1.7);
+  for(let i=1;i<=32;i++)disc(360+(i*157)%526,20+(i*i*29)%126,i%3*.6+.6,ink+'66');
+  if(c.glyph==='custom')contain(c.custom,69,83,c.glyphSize);
+  else{
+   g.save();g.translate(69,83);g.scale(c.glyphSize/24,c.glyphSize/24);g.translate(-12,-12);
+   shape(glyphs.get(c.glyph),ink,1.6);g.restore();
+  }
+  if(title===null){
+   box(140,82,370,2,1,grad(140,0,510,0,ink+'88',ink+'33',ink+'aa'));
+   for(const [x,r] of [[140,6],[166,3],[510,11]])star(x,83,r,ink);
+   return;
+  }
+  const x=140,spacing=/^[\u3000-\u9fff]+$/.test(title)?2:0;
+  g.direction=/^[\u0590-\u08ff]/.test(title)?'rtl':'ltr';
+  g.font='800 32px "'+cn+'"';
+  const long=g.measureText(title).width>420;
+  if(long)drawTitle(title,x,83,400,c.titleSize,fg,cn,800,'left',0);
+  else type(title,x,83,400,c.titleSize,fg,cn,800,'left',spacing);
+  g.letterSpacing=spacing+'px';
+  const from=x+(long?400:Math.min(400,g.measureText(title).width))+26,to=Math.max(510,from+44);
+  box(from,82,to-from,2,1,grad(from,0,to,0,ink+'44',ink+'aa'));
+  star(to,83,11,ink);
+ });
+ outline(1.3,15.3,897.4,135.4,15,grad(0,0,900,138,t+'cc',ink+'99',t+'55'),2.6);
+ return end();
+}
+function render(id,c=cards[id],title){
+ if(isSection(id))return sectionCard(c,title===undefined?titleText(c,c.preview):title);
  if(id==='support')return supportCard(c);
  if(id==='workshop'){
   start(216);
@@ -1490,16 +1909,44 @@ function render(id,c=cards[id]){
   g.letterSpacing='0px';
  }});
 }
+const sectionIds=()=>packOrder.filter(isSection);
+function updateSection(c){
+ cancelAnimationFrame(thumbFrame);
+ if(titleTranslationEnabled)updateTitleTools(c);
+ el('view').setAttribute('aria-label',tr(c.role)+' · '+titleText(c,c.preview));
+ el('view').classList.toggle('adjustable',!!c.art);
+ el('glyphName').textContent=c.glyph==='custom'?'自定义':c.glyph;
+ el('reuseGlyph').hidden=!c.custom;
+ el('reuseGlyph').setAttribute('aria-pressed',c.glyph==='custom');
+ for(const button of el('glyphGrid').children)button.setAttribute('aria-pressed',button.dataset.glyph===c.glyph);
+ for(const id of ['cropSliders','clearArt','resetCrop'])el(id).hidden=!c.art;
+ el('artFileName').textContent=c.art?c.file+' · '+c.art.width+' × '+c.art.height+'　':'';
+ if(c.art){
+  const [w,h]=artSize(c);
+  for(const [key,limit] of [['panX',Math.round(w/2)],['panY',Math.round(h/2)]]){
+   el(key).min=-limit;el(key).max=limit;
+  }
+ }
+ for(const input of document.querySelectorAll('.adjust input')){
+  input.value=c[input.id];
+  input.nextElementSibling.value=c[input.id]+(input.id==='zoom'?'%':' px');
+ }
+ const option=el('sectionList').selectedOptions[0],title=packInputs.get(active).nextElementSibling.firstChild;
+ if(option.text!==sectionLabel(active))option.text=sectionLabel(active);
+ if(title.textContent!==c.name)title.textContent=c.name||tr('分类标题');
+}
 function draw(){
  updatePack();
  const c=current();
  if(active==='support')updateSupport(c);
- updateStyles(c);
+ if(isSection(active))updateSection(c);else updateStyles(c);
  for(const btn of document.querySelectorAll('[data-id]')){
-  btn.style.setProperty('--dot',cards[btn.dataset.id].color);
-  btn.setAttribute('aria-pressed',btn.dataset.id===active);
+  const id=btn.dataset.id==='section'?lastSection:btn.dataset.id;
+  btn.style.setProperty('--dot',cards[id].color);
+  btn.setAttribute('aria-pressed',id===active);
  }
  for(const update of colorControls)update(c);
+ if(isSection(active))return paintPreview();
  el('avatarInfo').textContent=c.file||'使用默认标志';
  const linked=validLink(c.url),invalid=!!c.url.trim()&&!linked;
  const layout=c.showIcon?(c.showArrow?'图标和箭头':'仅图标'):(c.showArrow?'仅箭头':'右侧留空');
@@ -1521,26 +1968,54 @@ function draw(){
  el('useCustom').setAttribute('aria-pressed',c.platform==='custom');
  el('symbolTip').textContent=c.custom?'自定义图标':'支持自定义透明 PNG、WebP 和 JPG';
  for(const btn of document.querySelectorAll('[data-symbol]'))btn.setAttribute('aria-pressed',btn.dataset.symbol===c.platform);
- ctx.clearRect(0,0,1000,ctx.canvas.height);ctx.drawImage(render(active),0,0);
+ paintPreview();
 }
+function paintPreview(){
+ const c=current(),native=hasTitles(c)&&!!projectProps;
+ el('nativeTitle').hidden=!native;
+ el('nativeTitle').textContent=native?titleText(c,c.preview):'';
+ ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.drawImage(render(active,c,native?null:undefined),0,0);
+}
+const sectionLabel=id=>serial(Number(id.slice('section'.length))||1)+' · '+cards[id].name;
 function select(id){
  active=id;
- const support=id==='support',extra='subtitle' in current();
+ const support=id==='support',extra='subtitle' in current(),section=isSection(id);
+ document.body.classList.toggle('section',section);
+ for(const key of ['sectionFields','sectionSet','cropTools','sectionGuide'])el(key).hidden=!section;
+ if(titleTranslationEnabled){
+  el('sectionLanguages').hidden=!section;
+  el('titleFeedback').textContent='';
+ }
+ el('creditGuide').hidden=section;
+ if(section){
+  lastSection=id;
+  const list=sectionIds();
+  el('sectionList').replaceChildren(...list.map(k=>new Option(sectionLabel(k),k)));
+  el('sectionList').value=id;
+  el('removeSection').hidden=list.length===1;
+  el('artError').textContent='';
+  updatePosition();
+ }
+ el('view').width=section?900:1000;
  el('auxTitle').textContent=support?'中文致谢':'辅助文字（经典样式不显示）';
  document.body.classList.toggle('support',support);
  document.body.classList.toggle('extra',extra);
  el('extraFields').hidden=!extra;
  el('supportFields').hidden=!support;
  el('view').height=heightFor(id);
- document.querySelector('.stage').previousElementSibling.querySelector('code').textContent='1000 × '+heightFor(id)+' · PNG';
- el('nameLabel').textContent=extra?'主标题':'显示名称';
+ document.querySelector('.stage').previousElementSibling.querySelector('code').textContent=el('view').width+' × '+heightFor(id)+' · PNG';
+ el('nameLabel').textContent=section?'分类标题':extra?'主标题':'显示名称';
  el('urlTitle').textContent=extra?'工坊链接':'个人主页';
  for(const key of extraKeys)el(key).value=current()[key]??'';
  for(const key of uploads)el(key).value='';
  el('uploadError').textContent='';
- const d=designs[indexOfStyle(current().style)];
- category=featured.includes(d.key)?'精选':d.group;
+ if(!section){
+  const d=designs[indexOfStyle(current().style)];
+  category=featured.includes(d.key)?'精选':d.group;
+ }
  for(const key of ['name','url'])el(key).value=current()[key];
+ el('name').maxLength=section?100:32;
+ if(section)el('name').value=titleText(current(),current().preview);
  el('name').placeholder=tr(id==='artist'?'填写画师名称':'填写名称');
  el('heading').textContent=current().role+'信息';
  el('photo').value='';el('png').textContent='下载 '+filename(id);
@@ -1548,11 +2023,101 @@ function select(id){
 }
 function modify(c,change){
  Object.assign(c,change,{dirty:true});
- if(change.color||change.background)c.palettes.set(c.style,{color:c.color,background:c.background});
+ if(change.color||change.background)c.palettes?.set(c.style,{color:c.color,background:c.background});
 }
 function edit(change){modify(current(),change);message('');draw()}
-for(const btn of document.querySelectorAll('[data-id]'))btn.onclick=()=>select(btn.dataset.id);
-for(const key of ['name','url'])el(key).oninput=()=>edit({[key]:el(key).value,[key+'Changed']:true});
+for(const btn of document.querySelectorAll('[data-id]'))btn.onclick=()=>select(btn.dataset.id==='section'?lastSection:btn.dataset.id);
+el('url').oninput=()=>edit({url:el('url').value,urlChanged:true});
+el('name').oninput=()=>{
+ const c=current(),name=el('name').value;
+ if(isSection(active)&&c.preview!==c.source)edit({titles:{...c.titles,[c.preview]:name}});
+ else edit({name,nameChanged:true});
+};
+el('sectionList').onchange=e=>select(e.target.value);
+el('duplicateSection').onclick=()=>{
+ const id='section'+(++sectionNumber);
+ // The copies share immutable bitmaps. Replacing a picture only changes one reference.
+ cards[id]={...current(),key:'mf'+id,dirty:true,before:'',titles:{},preview:current().source};
+ packOrder.push(id);addPackInput(id);select(id);
+ el('name').select();
+};
+el('removeSection').onclick=()=>{
+ if(sectionIds().length<=1)return;
+ packOrder.splice(packOrder.indexOf(active),1);
+ packInputs.get(active).closest('label').remove();
+ packInputs.delete(active);delete cards[active];
+ select(sectionIds().at(-1));
+};
+el('glyphGroup').onchange=e=>{
+ for(const btn of el('glyphGrid').children)btn.hidden=!!e.target.value&&btn.dataset.group!==e.target.value;
+ el('glyphGrid').scrollTop=0;
+};
+el('chooseArt').onclick=()=>el('sectionArt').click();
+el('uploadGlyph').onclick=()=>el('glyphFile').click();
+el('reuseGlyph').onclick=()=>edit({glyph:'custom'});
+el('resetCrop').onclick=()=>edit(cropDefaults);
+el('clearArt').onclick=()=>edit({art:null,file:'',...cropDefaults});
+async function importSection(file,icon=false){
+ if(!file||!ready||!isSection(active)||el('chooseArt').disabled)return;
+ busy(true);el('artError').textContent='';
+ try{
+  const image=await createImageBitmap(file);
+  edit(icon?{custom:image,glyph:'custom'}:{art:image,file:file.name,...cropDefaults});
+ }catch{el('artError').textContent='图片读取失败，请重新选择图片。'}
+ finally{busy(false)}
+}
+for(const id of ['sectionArt','glyphFile'])el(id).onchange=e=>{
+ importSection(e.target.files[0],id==='glyphFile');e.target.value='';
+};
+const view=el('view'),stage=view.parentElement;
+stage.ondragover=e=>{
+ if(!isSection(active))return;
+ e.preventDefault();stage.classList.add('over');
+};
+stage.ondragleave=()=>stage.classList.remove('over');
+stage.ondrop=e=>{
+ if(!isSection(active))return;
+ e.preventDefault();stage.classList.remove('over');importSection(e.dataTransfer.files[0]);
+};
+document.addEventListener('paste',e=>{
+ const f=e.clipboardData?.files[0];
+ if(isSection(active)&&!el('titleDialog')?.open&&f?.type.startsWith('image/')){e.preventDefault();importSection(f)}
+});
+function setZoom(value){
+ const c=current(),zoom=Math.max(25,Math.min(600,value)),ratio=zoom/c.zoom;
+ if(zoom===c.zoom)return;
+ const [w,h]=artSize({...c,zoom});
+ const offset=(v,size)=>Math.round(Math.max(-size/2,Math.min(size/2,v*ratio)));
+ edit({zoom,panX:offset(c.panX,w),panY:offset(c.panY,h)});
+}
+for(const input of document.querySelectorAll('.adjust input'))input.oninput=()=>{
+ if(input.id==='zoom')setZoom(input.valueAsNumber);
+ else edit({[input.id]:input.valueAsNumber});
+};
+let drag=null;
+view.onpointerdown=e=>{
+ if(!current().art||e.button!==0||drag||el('chooseArt').disabled)return;
+ view.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,panX:current().panX,panY:current().panY};
+};
+view.onlostpointercapture=()=>drag=null;
+view.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId||!current().art||el('chooseArt').disabled)return;
+ const scale=view.width/view.getBoundingClientRect().width;
+ for(const [key,delta] of [['panX',e.clientX-drag.x],['panY',e.clientY-drag.y]]){
+  const input=el(key);
+  input.value=drag[key]+delta*scale;
+  input.nextElementSibling.value=input.value+' px';
+ }
+ const c=current();
+ if(!c.dirty){c.dirty=true;updatePack();message('')}
+ c.panX=el('panX').valueAsNumber;c.panY=el('panY').valueAsNumber;
+ paintPreview();
+};
+view.addEventListener('wheel',e=>{
+ if(!current().art||e.ctrlKey||el('chooseArt').disabled)return;
+ e.preventDefault();setZoom(current().zoom-Math.sign(e.deltaY)*5);
+},{passive:false});
 function iconButtons(){
  const grid=el('iconGrid');grid.replaceChildren();
  const color=getComputedStyle(document.body).getPropertyValue('--ink').trim();
@@ -1597,9 +2162,16 @@ el('mode').onclick=()=>{
  const day=document.body.classList.toggle('day'),label=day?'深色界面':'浅色界面';
  el('mode').querySelector('span').textContent=label;el('mode').setAttribute('aria-label',tr(label));iconButtons();draw()
 };
-el('reset').onclick=()=>{for(const key of uploads)current()[key]?.close();current().photo?.close();current().custom?.close();cards[active]=fresh(active);select(active)};
+el('reset').onclick=()=>{
+ if(isSection(active))cards[active]=freshSection(active);
+ else{
+  for(const key of uploads)current()[key]?.close();
+  current().photo?.close();current().custom?.close();cards[active]=fresh(active);
+ }
+ select(active);
+};
 el('restore').onclick=()=>{current().photo?.close();el('photo').value='';edit({photo:null,file:''})};
-const originalColors=()=>recommended(designs[indexOfStyle(current().style)],active);
+const originalColors=()=>isSection(active)?freshSection(active):recommended(designs[indexOfStyle(current().style)],active);
 el('original').onclick=()=>edit({color:originalColors().color});
 el('originalBg').onclick=()=>edit({background:originalColors().background});
 function syncCards(withStyle){
@@ -1656,6 +2228,7 @@ el('photo').onchange=async()=>{
 };
 function validate(id,checkURL=true){
  const c=cards[id];
+ if(hasTitles(c)&&Object.values(c.titles).some(t=>!t.trim()))throw Error('请先填写分类标题。');
  if(id==='support'&&['one','two'].some(k=>visibleCode(k)&&needsCode(c,k)))throw Error(tr('请上传该渠道的赞助码'));
  if(id==='artist'&&!c.name.trim()&&packInputs.get(id).checked)throw Error('原图画师已勾选，请先填写画师名称。');
  if(!c.name.trim())throw Error('请填写'+c.role+'的名称。');
@@ -1665,9 +2238,9 @@ function download(data,name){
  const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
-function image(id){
+function image(id,title){
  validate(id,false);
- return new Promise((resolve,reject)=>render(id).toBlob(b=>b&&(id==='support'||b.size<1000000)?resolve(b):reject(Error('PNG 导出失败，请尝试更小的头像。')),'image/png'));
+ return new Promise((resolve,reject)=>render(id,cards[id],title).toBlob(b=>b&&(id==='support'||b.size<1000000)?resolve(b):reject(Error('PNG 导出失败，请尝试更小的头像。')),'image/png'));
 }
 const enlarged=[
  {slot:'one',key:'z2',path:'assets/mf_wechat.png',height:834},
@@ -1686,38 +2259,43 @@ async function enlargedImage({slot,height}){
  drawCode(c,slot,500,y,size);
  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('放大图生成失败'))));
 }
-function edited(){
- return ids.filter(id=>cards[id].dirty&&(id!=='artist'||cards.artist.name.trim()));
-}
-const packOrder=[...credits,'workshop','support'];
+const packOrder=[...credits,'workshop','support','section'];
 let followEdits=true;
 const packInputs=new Map();
-for(const id of packOrder){
+function addPackInput(id){
  const label=document.createElement('label'),input=document.createElement('input');
  input.type='checkbox';input.value=id;
  label.append(input);
  const text=document.createElement('span');
- text.append(defaults[id].role);
+ if(isSection(id)){
+  const title=document.createElement('b');title.dataset.literal='';title.textContent=cards[id].name;
+  text.append(title);
+ }else text.append(defaults[id].role);
  const file=document.createElement('small');file.textContent=filename(id);
  text.append(file);label.append(text);el('packCards').append(label);
  packInputs.set(id,input);
  input.onchange=()=>{followEdits=false;message('');updatePack()};
 }
+packOrder.forEach(addPackInput);
 function selectedCards(){
  return packOrder.filter(id=>packInputs.get(id).checked);
 }
 function updatePack(){
  if(followEdits){
-  const dirty=edited();
-  for(const [id,input] of packInputs)input.checked=dirty.includes(id);
+  for(const [id,input] of packInputs)input.checked=cards[id].dirty&&(id!=='artist'||!!cards.artist.name.trim());
  }
  const keys=selectedCards(),n=keys.length;
  el('packAll').checked=n===packOrder.length;
  el('packAll').indeterminate=n>0&&n<packOrder.length;
  el('packEdited').setAttribute('aria-pressed',followEdits);
  const extras=keys.includes('support')?enlarged.filter(item=>visibleCode(item.slot)):[];
- const count=n+extras.length;
- el('packCount').textContent=(englishUI?n+' / 5 cards · '+count+' PNG':'已选 '+n+' / 5 张卡片 · '+count+' 张 PNG')+(el('project').files.length?' + project.json':'');
+ const count=keys.reduce((sum,id)=>sum+(!projectProps&&hasTitles(cards[id])?titleVariants(id).length:1),extras.length);
+ for(const id of sectionIds()){
+  const file=packInputs.get(id).nextElementSibling.lastElementChild;
+  const label=!projectProps&&hasTitles(cards[id])?titleVariants(id).length+' PNG':filename(id);
+  if(file.textContent!==label)file.textContent=label;
+ }
+ el('packCount').textContent=(englishUI?n+' / '+packOrder.length+' cards · '+count+' PNG':'已选 '+n+' / '+packOrder.length+' 张卡片 · '+count+' 张 PNG')+(el('project').files.length?' + project.json':'');
  const note=el('packNote');
  note.hidden=!extras.length;
  note.textContent=extras.length?tr('赞助码另含放大图')+' · '+extras.map(i=>i.path.slice(7)).join(' + '):'';
@@ -1728,6 +2306,100 @@ el('packAll').onchange=()=>{
  message('');updatePack();
 };
 el('packEdited').onclick=()=>{followEdits=true;message('');updatePack()};
+const compatibleCredits=p=>p?.logo2?.image==='assets/mf_client.png'&&p?.newproperty2?.image==='assets/mf_mafei.png';
+const validProps=p=>p&&typeof p==='object'&&!Array.isArray(p)&&Object.values(p).every(v=>v&&typeof v==='object'&&!Array.isArray(v));
+function orderedProps(p){
+ const order=v=>v.order??100+(v.index??0);
+ return Object.entries(p).filter(([key])=>key!=='schemecolor').sort((a,b)=>order(a[1])-order(b[1]));
+}
+function updatePosition(){
+ el('sectionPosition').hidden=!projectProps;
+ el('sectionHelp').hidden=!!projectProps;
+ if(!projectProps)return;
+ const c=current(),select=el('beforeProp'),existing=Object.hasOwn(projectProps,c.key);
+ select.replaceChildren(new Option(tr(existing?'保持原位':'属性列表末尾'),''));
+ for(const [key,p] of orderedProps(projectProps)){
+  if(key!==c.key&&(!titleTranslationEnabled||key!==c.key+'title'&&!key.startsWith(c.key+'lang')))select.add(new Option((p.text||p.image||p.type||'')+' · '+key,key));
+ }
+ select.value=c.before;
+}
+el('beforeProp').onchange=e=>edit({before:e.target.value});
+const languageKey='mfcardlanguage',languageLabel='标题语言 / Title language';
+// A ZIP extracted on Windows can overwrite another property's image despite differences in case or separators.
+const assetPath=path=>typeof path==='string'?path.replace(/\\/g,'/').replace(/^(?:\.\/)+/,'').replace(/\/+/g,'/').toLowerCase():'';
+function insertSections(props,keys,general){
+ const sections=keys.filter(isSection);
+ if(!sections.length)return;
+ const entries=orderedProps(props);
+ const oldMenu=titleTranslationEnabled&&props[languageKey]?.type==='combo'&&props[languageKey].text===languageLabel;
+ const conflict=()=>{throw Error('标题语言或分类图片与已有属性冲突，请核对工程。')};
+ function remove(key){
+  const i=entries.findIndex(([k])=>k===key);
+  if(i<0)conflict();
+  entries.splice(i,1);delete props[key];
+ }
+ let changed=false,migrated=false;
+ for(const id of sections){
+  const c=cards[id],{key,before}=c,old=props[key],image='assets/'+filename(id);
+  const titleKey=key+'title',token=translationKey(id),heading=titleTranslationEnabled&&props[titleKey];
+  const legacy=oldMenu&&old?.type==='image'&&titleCodes.some(code=>
+   old.image==='assets/'+localizedFile(id,code)&&old.condition?.startsWith(languageKey+".value == '"+code+"'"));
+  if((old&&(old.type!=='image'||(old.image!==image&&!legacy)))||
+     entries.some(([k,p])=>k!==key&&assetPath(p.image)===image))throw Error('分类键或图片路径已被占用，请核对工程。');
+  // Migrate only the exact image rows generated by the old manual language menu.
+  if(legacy){
+   for(const code of titleCodes){
+    const k=key+'lang'+code.replace('-',''),p=props[k];
+    if(!p)continue;
+    if(p.type!=='image'||p.image!=='assets/'+localizedFile(id,code)||
+       !p.condition?.startsWith(languageKey+".value == '"+code+"'"))conflict();
+    remove(k);
+   }
+   delete old.condition;migrated=true;
+  }
+  const localized=hasTitles(c);
+  if(heading&&(heading.type!=='title'||heading.text!==token)){
+   if(localized)conflict();
+  }else if(heading){
+   remove(titleKey);changed=true;
+  }
+  const item=old||{type:'image',url:'',value:''};
+  item.image=image;item.alignment='fit';
+  if(old&&!before&&!localized)continue;
+  const previous=entries.findIndex(([k])=>k===key);
+  if(old)remove(key);
+  const at=before?entries.findIndex(([k])=>k===before):old?previous:entries.length;
+  if(at<0)throw Error('请选择含 general.properties 的 project.json。');
+  const group=[[key,item]];
+  if(localized){
+   const dict=general.localization??={};
+   if(!heading&&Object.values(dict).some(row=>row&&Object.hasOwn(row,token)))conflict();
+   const titles={[c.source]:c.name.trim(),...c.titles};
+   if(!titles['en-us'])titles['en-us']=c.name.trim();
+   for(const lang of titleCodes){
+    if(titles[lang])(dict[lang]??={})[token]=titles[lang].trim();
+    else if(heading&&dict[lang])delete dict[lang][token];
+   }
+   const title={...heading,type:'title',text:token,value:''};
+   if(item.condition)title.condition=item.condition;
+   group.push([titleKey,title]);
+  }
+  entries.splice(at,0,...group);
+  for(const [k,p] of group)props[k]=p;
+  changed=true;
+ }
+ if(migrated&&!entries.some(([,p])=>p.condition?.includes(languageKey))){
+  remove(languageKey);changed=true;
+ }
+ if(!changed)return;
+ // Leave the scheme color and existing gaps alone. Shift only where a new row needs space.
+ let index=-1,order=entries.reduce((min,[,p])=>Number.isFinite(p.order)?Math.min(min,p.order):min,100)-1;
+ for(const [,p] of entries){
+  index=Math.max(index+1,Number.isFinite(p.index)?p.index:0);
+  order=Number.isFinite(p.order)?Math.max(order+1,p.order):order+1;
+  Object.assign(p,{index,order});
+ }
+}
 async function config(keys=selectedCards()){
  if(!keys.length)throw Error('请至少勾选一张卡片。');
  const f=el('project').files[0];
@@ -1735,7 +2407,8 @@ async function config(keys=selectedCards()){
  let obj;
  try{obj=JSON.parse((await f.text()).replace(/^\uFEFF/,''))}catch{throw Error('无法解析配置，请选择有效的 project.json。')}
  const props=obj.general?.properties;
- if(props?.logo2?.image!=='assets/mf_client.png'||props?.newproperty2?.image!=='assets/mf_mafei.png')throw Error('未找到本套工程的署名卡，请选择新版的 project.json。');
+ if(!validProps(props))throw Error('请选择含 general.properties 的 project.json。');
+ if(keys.some(id=>!isSection(id))&&!compatibleCredits(props))throw Error('未找到本套工程的署名卡，请选择新版的 project.json。');
  const {artist,client,mafei}=cards;
  for(const id of keys)validate(id);
  if(keys.includes('artist')&&artist.name.trim()&&!props.mfartist){
@@ -1744,7 +2417,9 @@ async function config(keys=selectedCards()){
   items.splice(pos+1,0,['mfartist',{type:'image',alignment:'center',image:'assets/mf_artist.png',url:artist.url.trim(),value:''}]);
   obj.general.properties=Object.fromEntries(items.map(([k,p],index)=>[k,{...p,index,order:100+index}]));
  }
+ insertSections(obj.general.properties,keys,obj.general);
  for(const id of keys){
+  if(isSection(id))continue;
   const c=cards[id],p=obj.general.properties[c.key];
   if(p?.image!=='assets/'+filename(id))throw Error('该署名键被其他图片占用，请核对配置。');
   if(c.urlChanged||id==='artist')p.url=c.url.trim();
@@ -1756,7 +2431,7 @@ async function config(keys=selectedCards()){
    p.condition=visibleCode(slot)?'zanzhu.value':'false';
   }
  }
- for(const [lang,l] of Object.entries(obj.general.localization||{})){
+ if(keys.some(id=>credits.includes(id)))for(const [lang,l] of Object.entries(obj.general.localization||{})){
   if(!l.user_mf_credits)continue;
   const lines=l.user_mf_credits.split('\n'),zh=lang.startsWith('zh-');
   if(keys.includes('client')&&client.nameChanged){
@@ -1798,13 +2473,21 @@ async function save(kind){
  busy(true);
  try{
   if(kind==='png'){
-   download(await image(active),filename(active));message(active==='support'?'已导出赞助卡。放大图和单双码配置请通过 ZIP 同步。':'已导出当前卡片。更换链接时请同时导出工程配置。');
+   download(await image(active),previewFile(active));
+   message(isSection(active)?'分类标题已导出。':active==='support'?'已导出赞助卡。放大图和单双码配置请通过 ZIP 同步。':'已导出当前卡片。更换链接时请同时导出工程配置。');
   }else if(kind==='json'){
    download(await config(),'project.json');message('已生成新配置，原文件未修改。请同时替换对应的卡片图片。');
   }else{
    const files=[],keys=selectedCards();
    if(!keys.length)throw Error('请至少勾选一张卡片。');
-   for(const id of keys)files.push(['assets/'+filename(id),await image(id)]);
+   for(const id of keys){
+    if(!hasTitles(cards[id]))files.push(['assets/'+filename(id),await image(id)]);
+    else if(projectProps)files.push(['assets/'+filename(id),await image(id,null)]);
+    else{
+     validate(id,false);
+     for(const variant of titleVariants(id))files.push(['assets/'+variant.file,await image(id,variant.name)]);
+    }
+   }
    if(keys.includes('support')){
     for(const item of enlarged)if(visibleCode(item.slot))files.push([item.path,await enlargedImage(item)]);
    }
@@ -1817,21 +2500,41 @@ async function save(kind){
  }catch(e){message(e.message,true)}finally{busy(false)}
 }
 for(const k of ['png','json','zip'])el(k).onclick=()=>save(k);
+function setProject(p){
+ projectProps=p;
+ el('clearProject').hidden=!p;
+ for(const id of sectionIds())cards[id].before='';
+ for(const id of ids){
+  const c=cards[id],old=p?.[c.key];
+  projectLinks[id]=compatibleCredits(p)&&typeof old?.url==='string'?old.url:defaults[id].url;
+  if(!c.urlChanged)c.url=projectLinks[id];
+ }
+ select(active);
+}
+el('clearProject').onclick=()=>{
+ el('project').value='';
+ setProject(null);
+ message('已取消选择配置。');
+};
 el('project').onchange=async()=>{
  const f=el('project').files[0];
  busy(true);
  try{
-  const obj=f?JSON.parse((await f.text()).replace(/^\uFEFF/,'')):null;
-  const p=obj?.general?.properties;
-  if(f&&(p?.logo2?.image!=='assets/mf_client.png'||p?.newproperty2?.image!=='assets/mf_mafei.png'))throw Error();
-  for(const id of ids){
-   const c=cards[id],old=p?.[c.key];
-   projectLinks[id]=typeof old?.url==='string'?old.url:defaults[id].url;
-   if(!c.urlChanged)c.url=projectLinks[id];
+  let p=null;
+  if(f){
+   try{
+    p=JSON.parse((await f.text()).replace(/^\uFEFF/,''))?.general?.properties;
+    if(!validProps(p))throw Error();
+   }catch{
+    el('project').value='';
+    setProject(null);
+    message('配置无效，已取消选择。请重新选择含 general.properties 的 project.json，否则 ZIP 只包含图片。',true);
+    return;
+   }
   }
-  select(active);message(f?'已读取工程链接，保留了手动输入的地址。原文件不会被改写。':'已取消选择配置。');
- }catch{message('请选择本套工程的有效 project.json。',true)}
- finally{busy(false)}
+  setProject(p);
+  message(!f?'已取消选择配置。':compatibleCredits(p)?'已读取工程链接，保留了手动输入的地址。原文件不会被改写。':'该工程可插入分类标题。署名、工坊和赞助卡需要配套模板。');
+ }finally{busy(false)}
 };
 initLanguage();
 busy(true);

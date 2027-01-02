@@ -17,7 +17,7 @@ Back up your project first. Avoid editing the same configuration in both tools a
 | Tool | Features | Files to keep for offline use |
 | --- | --- | --- |
 | Property Inspector | Drag to reorder properties, change defaults, edit translations, check for issues and preview the panel | [property-inspector.html](inspector/property-inspector.html) |
-| Card Editor | Design creator credits, Workshop banners and supporter cards. Export PNG images or ZIP packages. | Keep both HTML files together in [cards](cards/) with their original names. |
+| Card Editor | Design creator credits, Workshop banners, supporter cards and section headers. Export PNG images or ZIP packages. | Keep both HTML files together in [cards](cards/) with their original names. |
 
 ### Organize the property panel
 
@@ -26,6 +26,12 @@ Back up your project first. Avoid editing the same configuration in both tools a
 3. Export a copy and review it before replacing the original file.
 
 The inspector includes a snapshot of Chinese translations. To add other languages, import your own `ui_*.json` files through the language pack menu. If your browser blocks clipboard access or direct file writes, import files manually and download the result.
+
+### Create section headers
+
+Open [Section](cards/画师卡编辑器.html#section), import a wallpaper, then drag to pan and scroll to zoom. Enter a title and choose from 60 icons or upload your own. Duplicate the section to frame a different detail in the same picture. When exporting only sections, you can load your own `project.json`, choose where each header goes and download a ZIP.
+
+Each section exports as a single PNG with the title drawn onto the background. Changing the Wallpaper Engine interface language leaves the text in the image unchanged.
 
 ### Create a creator credit card
 
